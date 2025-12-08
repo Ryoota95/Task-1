@@ -10,7 +10,8 @@ let typeScript = document.querySelector("#typeScript");
 let uploadImage = document.querySelector("#uploadImage");
 
 
-submitExample.addEventListener("submit", function(){
+submitExample.addEventListener("submit", function(e){
+    e.preventDefault();
     
 
     let apa_yg_kecek = '';
@@ -39,7 +40,7 @@ submitExample.addEventListener("submit", function(){
 
    
 
-     let data = {
+     let dataBaru = {
         nama: exampleprojectname.value,
         mulai: startDate.value,
         selesai: endDate.value,
@@ -48,26 +49,64 @@ submitExample.addEventListener("submit", function(){
         gambar: uploadImage.value
     };
 
-    localStorage.setItem("projectData", JSON.stringify(data));
 
-    console.log("data disimpan");
+    let projectList = JSON.parse(localStorage.getItem("projectData")) || [];
+
+    projectList.push(dataBaru);
+
+    localStorage.setItem("projectData", JSON.stringify(projectList));
+    
+    submitExample.reset();
+    renderProject();
+    
+
+
+    
   
 
 })
 
-  let data = JSON.parse(localStorage.getItem("projectData"));
+function renderProject(){
+  let data = JSON.parse(localStorage.getItem("projectData")) || [];
 
-    if(data){ document.querySelector("#hasilProject").innerHTML = `
-    <div class="card" style="width: 18rem;">
-        <img src="${data.gambar}" class="card-img-top" alt="">
-        <div class="card-body">
-            <h5 class="card-title">${data.nama}</h5>
-            <p><strong>Mulai:</strong> ${data.mulai}</p>
-            <p><strong>Selesai:</strong> ${data.selesai}</p>
-            <p><strong>Teknologi:</strong> ${data.teknologi}</p>
-            <a href="detail.html" style="color: blue; font-size: 20px;">Lihat Project</a>
+    document.querySelector("#hasilProject").innerHTML = `
+    <div class="container text-center">
+  <div class="row">
+    <div class="col">
+    ${data.map((item, index) => {
+        return `
+   
+        <div class="card" style="width: 13rem;">
+         <img src="${item.gambar}" class="card-img-top" alt="">
+          <div class="card-body">
+            <h5 class="card-title">${item.nama}</h5>
+            <p><strong>Mulai:</strong> ${item.mulai}</p>
+            <p><strong>Selesai:</strong> ${item.selesai}</p>
+            <p><strong>Teknologi:</strong> ${item.teknologi}</p>
+            <a href="detail.html?id=${index}" style="color: blue; font-size: 20px; margin-right: 20px;">Lihat Project</a>
+            <a href="edit.html?id=${index}" class="btn btn-warning btn-sm mt-2">Edit</a>
+            <button onclick="deleteProject(${index})" class="btn btn-danger btn-sm mt-2">Delete</button>
+         
         </div>
-    </div>
+        </div>  
+       
     `;
-    }
+    }).join("")}; 
+    </div>
+    </div>
+    </div>  
+    `;
+}
 
+
+function deleteProject(index) {
+  let projectList = JSON.parse(localStorage.getItem("projectData")) || [];
+
+  projectList.splice(index, 1);
+
+  localStorage.setItem("projectData", JSON.stringify(projectList));
+
+      renderProject();
+}
+
+    renderProject();
