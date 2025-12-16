@@ -14,7 +14,7 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="../index">Home</a>
+          <a class="nav-link active" aria-current="page" href="/">Home</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#">My Project</a>
@@ -33,45 +33,54 @@
     
         <div class="container">
     <h1 class="text-center">ADD MY PROJECT</h1>
-<form id="submitExample"  action="#"  class="d-flex" style="flex-direction: column">
+<form id="submitExample"  action="/project" method="post"  class="d-flex" style="flex-direction: column" >
 
   <div>
     <label>projectName</label>
-    <input type="text" style="width: 90%;" class="form-control mx-auto" id="exampleprojectname">
+    <input type="text" style="width: 90%;" class="form-control mx-auto" id="exampleprojectname" name="nama">
   </div>
   <div class="mb-3">
     <label for="startDate" class="form-label">Start Date</label>
-    <input type="date" style="width: 90%;" class="form-control mx-auto" id="startDate" />
+    <input type="date" style="width: 90%;" class="form-control mx-auto" id="startDate" name="mulai" />
   </div>
   <div class="mb-3">
     <label for="endDate" class="form-label">End Date</label>
-    <input type="date" style="width: 90%;" class="form-control mx-auto" id="endDate"/>
+    <input type="date" style="width: 90%;" class="form-control mx-auto" id="endDate" name="selesai"/>
     <label for="description" class="form-label">description</label>
-    <input type="text" style="width: 90%;" class="form-control mx-auto" id="description"/>
+    <input type="text" style="width: 90%;" class="form-control mx-auto" id="description" name="deskripsi"/>
     
     <label for="teknologies" class="form-label">Teknologies</label>
-    <input type="checkbox"  id="nodejs" value="nodejs" >
+    <input type="checkbox"  id="nodejs" value="nodejs" name="teknologi" >
     <label><small>node js</small></label>
-      <input type="checkbox" id="nextJs" value="nextJs" >
+      <input type="checkbox" id="nextJs" value="nextJs" name="teknologi" >
     <label><small>nextJs</small></label>
-      <input type="checkbox" id="reactJs" value="reactJs" >
+      <input type="checkbox" id="reactJs" value="reactJs" name="teknologi">
     <label><small>reactJs</small></label>
-      <input type="checkbox" id="typeScript" value="typeScript" >
+      <input type="checkbox" id="typeScript" value="typeScript"  name="teknologi">
     <label><small>TypeScript</small></label>
      <div class="mb-3 pt-2">
               <label for="uploadImage" class="form-label">Upload Image</label>
-              <input type="text" class="form-control" id="uploadImage" />
+              <input type="text" class="form-control" id="uploadImage" name="gambar"/>
             </div>
      <input type="submit" class="btn btn-primary" value="submit me">
    </div>
    <h1 class="text-center">MY PROJECT</h1>
    <div id="hasilproject">
       
-     
+     {{#each projects}}
+  <div class="card">
+    <img src="{{this.gambar}}" width="200">
+    <h3>{{this.nama}}</h3>
+    <p>Mulai: {{this.mulai}}</p>
+    <p>Selesai: {{this.selesai}}</p>
+    <p>deskripsi: {{this.deskripsi}}</p>
+    <p>Teknologi: {{this.teknologi}}</p>
+  </div>
+{{/each}}
 
    </div>
   </form>
   </div>
-<script src="../assets/js/sc.js"></script>
+
 
 </body>

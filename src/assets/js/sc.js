@@ -40,7 +40,7 @@ submitExample.addEventListener("submit", function(e){
 
    
 
-     let dataBaru = {
+     let data = {
         nama: exampleprojectname.value,
         mulai: startDate.value,
         selesai: endDate.value,
@@ -49,15 +49,8 @@ submitExample.addEventListener("submit", function(e){
         gambar: uploadImage.value
     };
 
-
-    let projectList = JSON.parse(localStorage.getItem("projectData")) || [];
-
-    projectList.push(dataBaru);
-
-    localStorage.setItem("projectData", JSON.stringify(projectList));
-    
-    submitExample.reset();
-    renderProject();
+module.exports = data;
+  
     
 
 
