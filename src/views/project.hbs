@@ -43,11 +43,11 @@
   </div>
   <div class="mb-3">
     <label for="startDate" class="form-label">Start Date</label>
-    <input type="date" style="width: 90%;" class="form-control mx-auto" id="startDate" name="mulai" />
+    <input type="date" style="width: 90%;" class="form-control mx-auto" id="startDate" name="mulai"required />
   </div>
   <div class="mb-3">
     <label for="endDate" class="form-label">End Date</label>
-    <input type="date" style="width: 90%;" class="form-control mx-auto" id="endDate" name="selesai"/>
+    <input type="date" style="width: 90%;" class="form-control mx-auto" id="endDate" name="selesai" required/>
     <label for="description" class="form-label">description</label>
     <input type="text" style="width: 90%;" class="form-control mx-auto" id="description" name="deskripsi"/>
     
@@ -70,13 +70,23 @@
    <div id="hasilproject">
       
      {{#each projects}}
-  <div class="card">
-    <img src="{{this.gambar}}" width="200">
-    <h3>{{this.nama}}</h3>
-    <p>Mulai: {{this.mulai}}</p>
-    <p>Selesai: {{this.selesai}}</p>
-    <p>deskripsi: {{this.deskripsi}}</p>
-    <p>Teknologi: {{this.teknologi}}</p>
+  <div class="card" style="width: 13rem;">
+    <img src="{{this.gambar}}" class="card-img-top" alt="">
+          <div class="card-body" >
+            <h5 class="card-title">{{this.nama}}</h5>
+            <p><strong>Mulai:</strong>{{this.mulai}}</p>
+            <p><strong>Selesai:</strong>{{this.selesai}}</p>
+            <p><strong>Teknologi:</strong>{{this.teknologi}}</p>
+            <a href="../detail?id=${index}" style="color: blue; font-size: 20px; margin-right: 20px;">Lihat Project</a>
+            <a href="/project/edit/{{this.id}}" class="btn btn-warning btn-sm mt-2">Edit</a>
+            <form action="/project/delete/{{this.id}}" method="POST" style="display:inline">
+            <button type="submit" class="btn btn-danger btn-sm">
+            Delete
+           </button>
+</form>
+
+         
+        </div>
   </div>
 {{/each}}
 

@@ -30,13 +30,24 @@ db.connect()
 
 
 app.get('/', async (req, res) => {
-  const result = await db.query('SELECT * FROM myproject')
+  const result = await db.query(`SELECT 
+      id,
+      nama,
+      TO_CHAR(mulai, 'DD-MM-YYYY') AS mulai,
+      TO_CHAR(selesai, 'DD-MM-YYYY') AS selesai,
+      deskripsi,
+      teknologi,
+      gambar
+    FROM myproject`)
   res.render('project', { projects: result.rows })
 })
 
 
 app.post('/project', async (req, res) => {
-  const { nama, mulai, selesai, deskripsi, teknologi, gambar } = req.body
+  let { nama, mulai, selesai, deskripsi, teknologi, gambar } = req.body
+
+  mulai = mulai || null;
+  selesai = selesai || null;
 
   const tech = Array.isArray(teknologi)
     ? teknologi.join(', ')
@@ -128,6 +139,54 @@ async function handlelogin(req, res){
    }
    res.redirect('/project')
 }
+
+app.post('/project/delete/:id', async (req, res) => {
+  const { id } = req.params;
+
+  await db.query(
+    'DELETE FROM myproject WHERE id = $1',
+    [id]
+  );
+
+  res.redirect('/');
+});
+
+app.get('/project/edit/:id', async (req, res) => {
+  const { id } = req.params;
+
+  const result = await db.query(
+    'SELECT * FROM myproject WHERE id = $1',
+    [id]
+  );
+
+  res.render('edit', {
+    project: result.rows[0]
+  });
+});
+
+app.post('/project/edit/:id', async (req, res) => {
+  const { id } = req.params;
+  let { nama, mulai, selesai, deskripsi, teknologi, gambar } = req.body;
+
+  mulai = mulai || null;
+  selesai = selesai || null;
+
+  await db.query(
+    `UPDATE myproject SET
+      nama = $1,
+      mulai = $2,
+      selesai = $3,
+      deskripsi = $4,
+      teknologi = $5,
+      gambar = $6
+     WHERE id = $7`,
+    [nama, mulai, selesai, deskripsi, teknologi, gambar, id]
+  );
+
+  res.redirect('/');
+});
+
+
 
 app.listen(3000, () => {
   console.log('Server jalan di port 3000')
